@@ -1,0 +1,243 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f0f4ff;
+  color: #1e1e2e;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  width: 100%;
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+}
+
+header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+header p  { opacity: 0.85; font-size: 0.95rem; }
+
+main {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Drop zone */
+.drop-zone {
+  background: white;
+  border: 2.5px dashed #a5b4fc;
+  border-radius: 1rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.drop-zone.drag-over {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+.drop-icon { font-size: 3rem; margin-bottom: 0.75rem; }
+.drop-zone p { color: #555; margin-bottom: 0.4rem; }
+.drop-zone .sub { font-size: 0.85rem; color: #aaa; }
+.supported { font-size: 0.8rem; color: #aaa; margin-top: 0.75rem; }
+
+.btn-select {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.55rem 1.4rem;
+  background: #4f46e5;
+  color: white;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.btn-select:hover { background: #4338ca; }
+
+/* File info */
+.file-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+#file-name { font-size: 0.9rem; color: #333; word-break: break-all; }
+#btn-remove {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  flex-shrink: 0;
+}
+#btn-remove:hover { color: #e53e3e; }
+
+/* Conversion panel */
+.conversion-panel {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.conversion-panel h2 { font-size: 1rem; color: #555; margin-bottom: 1rem; }
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.option-btn {
+  padding: 0.55rem 1.2rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 2rem;
+  background: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.15s;
+  color: #333;
+  min-height: 44px; /* zone tactile iOS/Android */
+}
+.option-btn:hover   { border-color: #4f46e5; color: #4f46e5; }
+.option-btn.active  { border-color: #4f46e5; background: #4f46e5; color: white; }
+
+.btn-convert {
+  width: 100%;
+  padding: 0.75rem;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-height: 44px; /* zone tactile iOS/Android */
+}
+.btn-convert:hover:not(:disabled) { background: #4338ca; }
+.btn-convert:disabled { background: #c7c7d4; cursor: not-allowed; }
+
+/* Progress */
+.progress-wrap {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.progress-bar {
+  height: 8px;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s;
+  margin-bottom: 0.75rem;
+}
+#progress-label { font-size: 0.9rem; color: #666; }
+
+/* Result */
+.result {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.result p { color: #22863a; font-weight: 600; }
+
+.btn-download {
+  padding: 0.7rem 2rem;
+  background: #22863a;
+  color: white;
+  border-radius: 0.6rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+.btn-download:hover { background: #1a6e2e; }
+
+.btn-reset {
+  background: none;
+  border: 1px solid #ccc;
+  color: #666;
+  padding: 0.5rem 1.2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.btn-reset:hover { border-color: #4f46e5; color: #4f46e5; }
+
+.hidden { display: none !important; }
+
+/* Textes desktop/mobile */
+.mobile-text   { display: none; }
+.desktop-text  { display: inline; }
+
+/* ── Responsive mobile ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  header { padding: 1.75rem 1rem 1.5rem; }
+  header h1 { font-size: 1.4rem; }
+  header p  { font-size: 0.85rem; }
+
+  main { padding: 1rem 0.75rem; gap: 1rem; }
+
+  /* Drop zone plus compact */
+  .drop-zone { padding: 1.75rem 1rem; }
+  .drop-icon { font-size: 2.2rem; }
+  .drop-zone p { font-size: 0.9rem; }
+  .mobile-hide  { display: none; }
+  .mobile-text  { display: inline; }
+  .desktop-text { display: none; }
+
+  /* Bouton "Choisir un fichier" plus grand (zone tactile) */
+  .btn-select {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* Options de conversion en colonne sur petit écran */
+  .options { flex-direction: column; gap: 0.5rem; }
+  .option-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border-radius: 0.6rem;
+  }
+
+  /* Bouton convertir plus grand */
+  .btn-convert { padding: 0.9rem; font-size: 1rem; }
+
+  /* Résultat en colonne */
+  .result { gap: 0.65rem; }
+  .btn-download { width: 100%; text-align: center; padding: 0.85rem; }
+  .btn-reset    { width: 100%; padding: 0.7rem; }
+
+  /* Barre de progression */
+  .progress-wrap { padding: 1.25rem 1rem; }
+}
+
+/* Tablette */
+@media (min-width: 481px) and (max-width: 768px) {
+  header h1 { font-size: 1.65rem; }
+  main { padding: 1.5rem 1.25rem; }
+}
